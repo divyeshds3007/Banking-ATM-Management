@@ -37,9 +37,12 @@ struct Transaction {
     double amount;
 };
 
+// Shared account data
+extern struct BankAccount accounts[MAX_ACCOUNTS];
+extern int accountCount;
+
 // Shared bank setting
 extern double minimumBalance;
-
 // Account management functions
 void createAccount(void);
 void searchAccount(void);
