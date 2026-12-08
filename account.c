@@ -5,6 +5,7 @@
 // Shared account data
 struct BankAccount accounts[MAX_ACCOUNTS];
 int accountCount = 0;
+double minimumBalance = 500.0;
 
 // Create a new bank account
 void createAccount(void)
