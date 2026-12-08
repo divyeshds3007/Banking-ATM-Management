@@ -53,7 +53,6 @@ void updateAccount(void);
 void deposit(void);
 void withdraw(void);
 void validateBalance(void);
-void updateBalance(void);
 void updateBalance(int number, double amount);
 int searchAccountByNumber(int number);
 
