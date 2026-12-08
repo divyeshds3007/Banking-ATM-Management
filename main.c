@@ -5,7 +5,7 @@
 int main()
 {
     int choice;
-
+    loadAccounts();
     do
     {
         printf("\n========================================\n");
