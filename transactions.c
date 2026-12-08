@@ -121,6 +121,7 @@ void updateBalance(int number, double amount)
         if (accounts[i].accountNumber == number)
         {
             accounts[i].balance += amount;
+            saveAccounts();
             return;
         }
     }
