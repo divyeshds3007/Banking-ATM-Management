@@ -60,7 +60,7 @@ void createAccount(void)
     }
 
     accountCount++;
-
+    saveAccounts();
     printf("\nAccount created successfully!\n");
 }
 
