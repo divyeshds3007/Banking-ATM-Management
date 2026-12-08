@@ -145,7 +145,7 @@ void updateAccount(void)
 
     printf("Enter updated age: ");
     scanf("%d", &accounts[index].customer.age);
-
+    saveAccounts();
     printf("\nAccount details updated successfully!\n");
 }
 
