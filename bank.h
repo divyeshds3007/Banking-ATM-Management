@@ -48,6 +48,8 @@ void createAccount(void);
 void searchAccount(void);
 void displayAccount(void);
 void updateAccount(void);
+void loadAccounts(void);
+void saveAccounts(void);
 
 // Deposit and withdrawal functions
 void deposit(void);
