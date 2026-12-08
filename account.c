@@ -148,3 +148,59 @@ void updateAccount(void)
 
     printf("\nAccount details updated successfully!\n");
 }
+
+// Save account details to file
+void saveAccounts(void)
+{
+    FILE *fp;
+    int i;
+
+    fp = fopen("accounts.txt", "w");
+
+    if (fp == NULL)
+    {
+        printf("Unable to save account details.\n");
+        return;
+    }
+
+    for (i = 0; i < accountCount; i++)
+    {
+        fprintf(fp, "%d|%s|%d|%.2f|%d|%s\n",
+                accounts[i].accountNumber,
+                accounts[i].customer.name,
+                accounts[i].customer.age,
+                accounts[i].balance,
+                accounts[i].customer.idType,
+                accounts[i].customer.id.panReference);
+    }
+
+    fclose(fp);
+}
+
+// Load account details from file
+void loadAccounts(void)
+{
+    FILE *fp;
+
+    fp = fopen("accounts.txt", "r");
+
+    if (fp == NULL)
+        return;
+
+    accountCount = 0;
+
+    while (accountCount < MAX_ACCOUNTS &&
+           fscanf(fp, "%d|%49[^|]|%d|%lf|%d|%19s\n",
+                  &accounts[accountCount].accountNumber,
+                  accounts[accountCount].customer.name,
+                  &accounts[accountCount].customer.age,
+                  &accounts[accountCount].balance,
+                  &accounts[accountCount].customer.idType,
+                  accounts[accountCount].customer.id.panReference) == 6)
+    {
+        accountCount++;
+    }
+
+    fclose(fp);
+}
+
