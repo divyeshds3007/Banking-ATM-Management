@@ -112,7 +112,7 @@ void transferMoney(void)
 
     accounts[senderIndex].balance -= amount;
     accounts[receiverIndex].balance += amount;
-
+    saveAccounts();
     recordTransaction(sender, "Transfer Sent", amount);
     recordTransaction(receiver, "Transfer Received", amount);
 
